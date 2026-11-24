@@ -1,0 +1,136 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #ddd;
+  background-color: white;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+}
+
+.site_title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.site_title a {
+  font-weight: bold;
+  font-size: 30px;
+  letter-spacing: 1px;
+}
+
+.header_search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  max-width: 520px;
+  min-width: 180px;
+  height: 48px;
+  padding: 0 8px 0 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background-color: #f5f6f5;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.header_search:focus-within {
+  border-color: #30a01d;
+  box-shadow: 0 5px 18px rgba(48, 160, 29, 0.16);
+}
+
+.header_search input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  color: #222;
+  background: transparent;
+  font: inherit;
+}
+
+.header_search input::placeholder {
+  color: #a9adb3;
+}
+
+.header_search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+.header_search button {
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #202124;
+  background: transparent;
+  cursor: pointer;
+}
+
+.header_search button:hover,
+.header_search button:focus-visible {
+  color: #30a01d;
+  background-color: #e8f5e9;
+  outline: none;
+}
+
+.header_search svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.nav_actions {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.nav_actions button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.nav a,
+.nav_actions button {
+  color: #333;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  .nav {
+    flex-wrap: wrap;
+    gap: 14px 20px;
+    padding: 14px 16px;
+  }
+
+  .header_search {
+    order: 3;
+    max-width: none;
+    min-width: 100%;
+    height: 44px;
+  }
+
+  .nav_actions {
+    margin-left: auto;
+  }
+}

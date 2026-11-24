@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.with.space.user.mapper.UserMapper">
+
+    <select id="selectAuthUserByUserId" resultType="UserAuthData">
+        SELECT
+            user_key,
+            user_id,
+            password,
+            role,
+            status
+        FROM users
+        WHERE user_id = #{userId}
+    </select>
+
+    <select id="existsByUserId" resultType="boolean">
+        SELECT EXISTS (
+            SELECT 1
+            FROM users
+            WHERE user_id = #{userId}
+        )
+    </select>
+
+    <insert id="insertUser" parameterType="User" useGeneratedKeys="true" keyProperty="userKey" keyColumn="user_key">
+        INSERT INTO users (
+            user_id,
+            region_id,
+            password,
+            email,
+            nickname
+        ) VALUES (
+            #{userId},
+            #{regionId},
+            #{password},
+            #{email},
+            #{nickname}
+        )
+    </insert>
+
+    <select id="selectProfileByUserKey" resultType="UserProfileResponse">
+        SELECT
+            user_id,
+            region_id,
+            email,
+            nickname,
+            role,
+            last_login_at,
+            created_at
+        FROM users
+        WHERE user_key = #{userKey}
+    </select>
+
+</mapper>

@@ -1,0 +1,123 @@
+.login_page {
+  padding: 38px 24px 56px;
+  color: #202124;
+  background-color: #fff;
+}
+
+.login_container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.login_heading {
+    margin-bottom: 26px;
+}
+
+.login_heading h1 {
+  margin: 0;
+  font-size: 29px;
+  line-height: 1.25;
+}
+
+.login_form {
+    display: grid;
+    gap: 18px 16px;
+}
+
+.login_form_group {
+    min-width: 0;  
+}
+
+.login_input_box {
+    display: flex;
+    width: 100%;
+    min-height: 58px;
+    align-items: center;
+    padding: 0 18px;
+    border: 1px solid #dcdedc;
+    border-radius: 13px;
+    background-color: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login_input_box input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    outline: 0;
+    color: #202124;
+    background: transparent;
+    font: inherit;
+    font-size: 16px;
+}
+
+.login_input_box:focus-within,
+.login_region_button:focus-visible {
+  border-color: #30a01d;
+  box-shadow: 0 0 0 3px rgba(48, 160, 29, 0.12);
+  outline: none;
+}
+
+.login_input_box input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  color: #202124;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+}
+
+.login_helper {
+  margin: 6px 0 0 12px;
+  color: #929895;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.login_input_box input::placeholder {
+  color: #9da2a0;
+}
+
+.login_submit {
+    width: 100%;
+    min-height: 54px;
+    margin-top: 4px;
+    border: 0;
+    border-radius: 13px;
+    color: #fff;
+    background: linear-gradient(135deg, #39ad25, #237f25);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login_submit:hover,
+.login_submit:focus-visible {
+  box-shadow: 0 10px 24px rgba(48, 160, 29, 0.24);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.login_signup_link {
+  margin: 22px 0 0;
+  color: #666d68;
+  text-align: center;
+}
+
+.login_signup_link a {
+  color: #278b24;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login_signup_link a:hover,
+.login_signup_link a:focus-visible {
+  text-decoration: underline;
+}
+
+
