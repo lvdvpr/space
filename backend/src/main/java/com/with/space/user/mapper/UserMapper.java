@@ -10,11 +10,11 @@ import com.with.space.user.dto.UserProfileResponse;
 @Mapper
 public interface UserMapper {
     
-    UserAuthData selectAuthUserByUserId(@Param("userId") String userId);
+    UserAuthData getAuthUserByUserId(@Param("userId") String userId);
 
     boolean existsByUserId(@Param("userId") String userId);
 
     int insertUser(User user);
 
-    UserProfileResponse selectProfileByUserKey(@Param("userKey") Long userKey);
+    UserProfileResponse getProfileByUserKey(@Param("userKey") Long userKey);
 }

@@ -7,5 +7,5 @@ import com.with.space.region.dto.RegionResponse;
 
 @Mapper
 public interface RegionMapper {
-    List<RegionResponse> searchRegions(String keyword);
+    List<RegionResponse> getRegions(String keyword);
 }

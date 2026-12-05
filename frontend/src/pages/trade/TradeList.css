@@ -1,0 +1,12 @@
+.trade_category_list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 20px 12px;
+  padding: 24px 0;
+}
+
+.trade_category_list .category_item {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}

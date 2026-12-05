@@ -16,13 +16,13 @@ public class RegionService {
         this.regionMapper = regionMapper;
     }
 
-    public List<RegionResponse> searchRegions(String keyword) {
+    public List<RegionResponse> getRegions(String keyword) {
         String trimmedKeyword = keyword.trim();
 
         if (trimmedKeyword.isEmpty()) {
             return List.of();
         }
     
-        return regionMapper.searchRegions(trimmedKeyword);
+        return regionMapper.getRegions(trimmedKeyword);
     }
 }

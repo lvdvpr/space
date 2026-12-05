@@ -2,13 +2,13 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.with.space.user.mapper.UserMapper">
 
-    <select id="selectAuthUserByUserId" resultType="UserAuthData">
+    <select id="getAuthUserByUserId" resultType="UserAuthData">
         SELECT
-            user_key,
-            user_id,
-            password,
-            role,
-            status
+            user_key AS "userKey",
+            user_id AS "userId",
+            password AS "password",
+            role AS "role",
+            status AS "status"
         FROM users
         WHERE user_id = #{userId}
     </select>
@@ -37,17 +37,20 @@
         )
     </insert>
 
-    <select id="selectProfileByUserKey" resultType="UserProfileResponse">
+    <select id="getProfileByUserKey" resultType="UserProfileResponse">
         SELECT
-            user_id,
-            region_id,
-            email,
-            nickname,
-            role,
-            last_login_at,
-            created_at
-        FROM users
-        WHERE user_key = #{userKey}
+            u.user_id AS "userId",
+            r.full_name AS "fullName",
+            u.region_id AS "regionId",
+            u.email AS "email",
+            u.nickname AS "nickname",
+            u.role AS "role",
+            u.last_login_at AS "lastLoginAt",
+            u.created_at AS "createdAt"
+        FROM users u
+        INNER JOIN regions r
+        ON r.region_id = u.region_id
+        WHERE u.user_key = #{userKey}
     </select>
 
 </mapper>

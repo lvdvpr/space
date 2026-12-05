@@ -53,7 +53,7 @@ CREATE INDEX idx_users_region
 
 ---------------카테고리 테이블-----------------
 CREATE TABLE categories (
-    category_id     BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    category_id     BIGINT PRIMARY KEY,
     parent_id       BIGINT NULL,
     category_name   VARCHAR(100) NOT NULL,
     sort_order      INTEGER NOT NULL DEFAULT 0,

@@ -18,7 +18,7 @@ public class LoginUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String userId) {
-        UserAuthData user = userMapper.selectAuthUserByUserId(userId);
+        UserAuthData user = userMapper.getAuthUserByUserId(userId);
 
         if (user == null) {
             throw new UsernameNotFoundException("사용자를 찾을 수 없습니다.");

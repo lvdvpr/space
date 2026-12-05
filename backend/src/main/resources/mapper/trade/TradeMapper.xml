@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.with.space.trade.mapper.TradeMapper">
+
+    <select id="getItemList" resultType="ItemListResponse">
+      SELECT 
+        i.item_id AS "itemId",
+        ii.image_url AS "imageUrl", 
+        u.nickname AS "nickname", 
+        r.umd AS "umd", 
+        i.title AS "title", 
+        i.price AS "price", 
+        CASE 
+          WHEN i.status = 'SELLING' THEN '판매중'
+          WHEN i.status = 'RESERVED' THEN '예약중'
+          WHEN i.status = 'SOLD' THEN '판매완료'
+          ELSE ''
+        END AS "status",
+        (SELECT COUNT(DISTINCT ifav.user_key) 
+          FROM item_favorites ifav 
+          WHERE ifav.item_id = i.item_id) AS "favoriteCount",
+        (SELECT COUNT(DISTINCT cr.chat_room_id) 
+          FROM chat_rooms cr 
+          WHERE cr.item_id = i.item_id) AS "chatRoomCount",
+        i.created_at AS "createdAt",
+        i.updated_at AS "updatedAt"
+      FROM items i
+      LEFT JOIN item_images ii
+        ON i.item_id = ii.item_id
+      LEFT JOIN regions r
+        ON i.region_id = r.region_id
+      LEFT JOIN users u
+        ON i.seller_key = u.user_key
+      WHERE i.status NOT IN ('DELETED', 'HIDDEN')
+      ORDER BY
+        i.updated_at desc, i.item_id desc
+    </select>
+
+    <select id="getItemDetail" resultType="ItemDetailResponse">
+      SELECT
+        i.item_id AS "itemId",
+        i.title AS "title",
+        i.description AS "description",
+        i.price AS "price",
+        i.status AS "status",
+        i.created_at AS "createdAt",
+        i.view_count AS "viewCount",
+        c.category_name AS "categoryName",
+        r.full_name AS "regionName",
+        u.nickname AS "nickname",
+        ARRAY(
+          SELECT img.image_url
+          FROM item_images img
+          WHERE img.item_id = i.item_id
+          ORDER BY img.sort_order ASC, img.image_id ASC
+        ) AS "imageUrls",
+        (
+          SELECT COUNT(user_key)
+          FROM item_favorites f
+          WHERE f.item_id = i.item_id
+        ) AS "favoriteCount",
+        (
+          SELECT COUNT(chat_room_id)
+          FROM chat_rooms cr
+          WHERE cr.item_id = i.item_id
+        ) AS "chatRoomCount",
+        <!-- (SELECT COUNT(*)
+         FROM trades t
+         JOIN items sold ON sold.item_id = t.item_id
+         WHERE sold.seller_key = i.seller_key
+           AND t.status = 'COMPLETED') AS "completedSaleCount",
+        (SELECT COUNT(*)
+         FROM trade_reviews rv
+         WHERE rv.reviewee_key = i.seller_key) AS "reviewCount",
+        (SELECT ROUND(AVG(rv.rating), 1)
+         FROM trade_reviews rv
+         WHERE rv.reviewee_key = i.seller_key) AS "averageRating" -->
+      FROM items i
+      INNER JOIN users u 
+        ON u.user_key = i.seller_key
+      LEFT JOIN categories c 
+        ON c.category_id = i.category_id
+      LEFT JOIN regions r 
+        ON r.region_id = i.region_id
+      WHERE i.item_id = #{itemId}
+        AND i.status IN ('SELLING', 'RESERVED', 'SOLD')
+        AND i.deleted_at IS NULL 
+    </select>
+
+    <select id="getItemImages" resultType="string">
+      SELECT image_url AS "imageUrl"
+      FROM item_images
+      WHERE item_id = #{itemId}
+      ORDER BY sort_order ASC, image_id ASC
+    </select>
+
+</mapper>

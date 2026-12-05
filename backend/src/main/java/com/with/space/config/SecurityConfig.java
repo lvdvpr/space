@@ -51,9 +51,9 @@ public class SecurityConfig {
                  */
                 .requestMatchers(
                     HttpMethod.GET,
-                    "/api/items/**",
                     "/api/regions/**",
-                    "/api/categories/**"
+                    "/api/categories/**",
+                    "/api/trades/itemList"
                 ).permitAll()
 
                 /*

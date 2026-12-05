@@ -3,13 +3,13 @@
 
 <mapper namespace="com.with.space.region.mapper.RegionMapper">
 
-    <select id="searchRegions" resultType="RegionResponse">
+    <select id="getRegions" resultType="RegionResponse">
         SELECT
-            region_id,
-            full_name
+            region_id AS "regionId",
+            full_name AS "fullName"
         FROM regions
         WHERE full_name ILIKE '%' || #{keyword} || '%'
-        ORDER BY full_name, region_id
+        ORDER BY full_name ASC, region_id ASC
     </select>
 
 </mapper>

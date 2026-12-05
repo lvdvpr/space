@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import TradeList from './pages/trade/TradeList'
+import TradeDetail from './pages/trade/TradeDetail'
 import { useEffect, useState } from 'react'
 import { getCsrfToken } from './utils/csrf'
 
@@ -91,7 +92,8 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login onLoginSuccess={handleLoginSuccess} />} />
           <Route path="/signup" element={<Signup />} />
-          <Route path="/trade" element={<TradeList />} />
+          <Route path="/trades" element={<TradeList />} />
+          <Route path="/trades/:id" element={<TradeDetail />} />
         </Routes>
       </div>
 

@@ -46,7 +46,7 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public UserProfileResponse getProfile(Long userKey) {
-        UserProfileResponse profile = userMapper.selectProfileByUserKey(userKey);
+        UserProfileResponse profile = userMapper.getProfileByUserKey(userKey);
 
         if (profile == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "사용자를 찾을 수 없습니다.");

@@ -21,7 +21,7 @@ public class RegionController {
     }
 
     @GetMapping
-    public List<RegionResponse> searchRegions(@RequestParam(name = "keyword", defaultValue = "") String keyword) {
-        return regionService.searchRegions(keyword);
+    public List<RegionResponse> getRegions(@RequestParam(name = "keyword", defaultValue = "") String keyword) {
+        return regionService.getRegions(keyword);
     }
 }

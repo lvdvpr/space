@@ -4,10 +4,12 @@ import java.time.OffsetDateTime;
 
 import org.apache.ibatis.type.Alias;
 
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 @Alias("User")
-@Data
+@Getter
+@Setter
 public class User {
     
     private Long userKey;
